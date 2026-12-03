@@ -274,7 +274,20 @@
     });
   }
 
+  /* Edit mode: only from a local copy with ?edit=1. Loads edit.js and skips
+     the effects that rewrite the page (reveal, count-up, parallax). */
+  var editing = false;
+  try { editing = isLocal() && /[?&]edit=1(&|$)/.test(location.search); } catch (e) {}
+
   orderWork();
+  if (editing) {
+    document.body.classList.remove('js');
+    var s = document.createElement('script');
+    s.src = (document.querySelector('script[src*="main.js"]').getAttribute('src').replace(/main\.js.*$/, '')) + 'edit.js';
+    document.body.appendChild(s);
+    initToc();
+    return;
+  }
   initReview();
   initReveal();
   initProgress();
