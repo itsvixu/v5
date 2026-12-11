@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Figtree:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../style.css?v=20261121e">
+  <link rel="stylesheet" href="../style.css?v=20261211a">
 </head>
 <body data-lens="craft" data-case="card-offer-intelligence">
 <script>(function(){var d=document.body,p,s;try{p=new URLSearchParams(location.search)}catch(e){p={get:function(){return null}}}try{s=window.sessionStorage}catch(e){s=null}function pick(k,ok,def){var v=(p.get(k)||'').toLowerCase();if(ok.indexOf(v)<0){v=null;try{v=s&&s.getItem('vixu-'+k)}catch(e){}}else{try{s&&s.setItem('vixu-'+k,v)}catch(e){}}return ok.indexOf(v)<0?def:v}d.classList.add('js');var fc=(p.get('ref')||'').toLowerCase()==='fundingcircle';try{if(!p.get('lens')&&fc&&s)s.setItem('vixu-lens','lead')}catch(e){}try{if(s){if(!p.get('lens')&&!s.getItem('vixu-lens')&&!s.getItem('vixu-seen')&&/\/lab\/card-offer-intelligence(\.html)?\/?$/.test(location.pathname))s.setItem('vixu-lens','lead');s.setItem('vixu-seen','1')}}catch(e){}d.setAttribute('data-lens',pick('lens',['craft','lead','public'],fc?'lead':'craft'));if(pick('review',['1','0'],'0')==='1')d.setAttribute('data-review','')})();</script>
@@ -22,7 +22,29 @@
   </div>
 </header>
 <main id="main">
-<div class="wrap case-head"><a class="back" href="../lab.html"><span aria-hidden="true">←</span> All lab projects</a><p class="when">VIXU Design, 2026, and Expedia Group, 2025</p><h1>Card Offer Intelligence</h1><p class="lede">A scanner that reads competitor credit card offers twice a week, and a dashboard that shows what changed next to a screenshot of the page. I built a working prototype at Expedia Group in 2025 and rebuilt it in 2026.</p><dl class="facts"><div><dt>My role</dt><dd>I wrote the spec, designed the dashboard and directed the build.</dd></div><div><dt>What I did myself</dt><dd>The spec, the design of the dashboard and the decisions below. The 2026 code was written with Claude Code, under my direction.</dd></div><div><dt>What others owned</dt><dd>The Expedia prototype was a solo project. I took feedback from my manager, a senior director of design, and from the strategic marketing lead for the credit card workstream. The 2026 rebuild is my own project.</dd></div><div><dt>Dates</dt><dd>The Expedia prototype ran from spring to the end of 2025. I built the first dashboard in July 2026 and rebuilt it in November 2026. The scanner and dashboard went public on 17 November 2026.</dd></div><div><dt>Built with</dt><dd>Claude Code, Playwright, Node.js, SQLite and GitHub Actions.</dd></div><div><dt>See it</dt><dd><a href="https://itsvixu.github.io/card-offer-intelligence/" target="_blank" rel="noopener">The live dashboard</a>, <a href="https://itsvixu.github.io/card-offer-intelligence/demo/" target="_blank" rel="noopener">the demo with change history</a> and <a href="https://github.com/itsvixu/card-offer-intelligence" target="_blank" rel="noopener">the code</a>.</dd></div></dl></div><div class="wrap case-body"><nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#problem">The problem</a></li><li><a href="#hard">What made it hard</a></li><li><a href="#first">The first dashboard</a></li><li><a href="#decisions">Decisions</a></li><li><a href="#results">Results</a></li><li><a href="#wrong">What went wrong</a></li><li><a href="#change">What I'd change</a></li></ol></nav><div class="case-main"><section id="problem" data-nav="The problem">
+<div class="wrap case-head"><a class="back" href="../lab.html"><span aria-hidden="true">←</span> All lab projects</a><p class="when">VIXU Design, 2026, and Expedia Group, 2025</p><h1>Card Offer Intelligence</h1><p class="lede">A scanner that reads competitor credit card offers twice a week, and a dashboard that shows what changed next to a screenshot of the page. I built a working prototype at Expedia Group in 2025 and rebuilt it in 2026.</p><dl class="facts"><div><dt>Dates</dt><dd>The Expedia prototype ran from spring to the end of 2025. I built the first dashboard in July 2026 and rebuilt it in November 2026. The scanner and dashboard went public on 17 November 2026.</dd></div><div><dt>See it</dt><dd><a href="https://itsvixu.github.io/card-offer-intelligence/" target="_blank" rel="noopener">The live dashboard</a>, <a href="https://itsvixu.github.io/card-offer-intelligence/demo/" target="_blank" rel="noopener">the demo with change history</a> and <a href="https://github.com/itsvixu/card-offer-intelligence" target="_blank" rel="noopener">the code</a>.</dd></div></dl></div><div class="wrap case-body"><nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#team">Role and team</a></li><li><a href="#problem">The problem</a></li><li><a href="#hard">What made it hard</a></li><li><a href="#first">The first dashboard</a></li><li><a href="#decisions">Decisions</a></li><li><a href="#results">Results</a></li><li><a href="#wrong">What went wrong</a></li><li><a href="#change">What I'd change</a></li></ol></nav><div class="case-main"><section id="team" data-nav="Role and team">
+  <h2>Role and team</h2>
+  <dl class="roster">
+    <div><dt>My role</dt><dd><strong>Designer and director of the build.</strong> I wrote the spec, designed the dashboard and directed the build.</dd></div>
+    <div><dt>Team and partners</dt><dd>
+      <ul class="owns">
+        <li><strong>On my own.</strong> The Expedia prototype was a solo project, and the 2026 rebuild is my own project.</li>
+        <li><strong>Feedback from</strong> my manager, a senior director of design, and the strategic marketing lead for the credit card workstream.</li>
+        <li><strong>Built with</strong> Claude Code, Playwright, Node.js, SQLite and GitHub Actions.</li>
+      </ul>
+    </dd></div>
+    <div><dt>What I owned</dt><dd>
+      <ul class="owns">
+        <li><strong>The spec</strong> and the design of the dashboard.</li>
+        <li><strong>The decisions below.</strong></li>
+        <li><strong>Directing the build.</strong></li>
+        <li class="not">Not mine: the 2026 code, which Claude Code wrote under my direction.</li>
+      </ul>
+    </dd></div>
+  </dl>
+</section>
+
+<section id="problem" data-nav="The problem">
   <h2>The problem</h2>
   <p>We wanted to know what competitors were offering new cardholders. The four facts we cared about on each card were the welcome bonus, the spend needed to earn it, the time allowed and the annual fee, and we wanted to see the creative each issuer used to sell the offer.</p>
   <p>We found all of this by hand. It took a lot of time, and every figure needed a person to check it, because one wrong digit in a bonus or a fee makes a comparison worthless.</p>
@@ -96,7 +118,7 @@
       <div><dt>Why</dt><dd>A competitor raising a bonus isn't good or bad news in itself.</dd></div>
     </dl>
   <figure class="slot" data-r="wide"><span class="name">The change feed (demo)</span><img src="../images/card-offer-intelligence/changes.jpg" alt="The change feed in the demo: each change shows the card, a plain-language headline, before and after values and a screenshot" width="1440" height="1000" style="display:block;width:100%;height:auto;border:1px solid var(--line)"></figure>
-    <p>This is the demo. Everything in it comes from a real scan except the change history, which is simulated so the feed has something in it. The live dashboard shows no changes yet.</p>
+    <p>This is the demo. Everything in it comes from a real scan except the change history, which is simulated so the feed has something in it. The live dashboard's one real change is under Results.</p>
   </article>
 
   <article class="decision">
@@ -115,9 +137,12 @@
     <p class="fig"><span class="n">14</span><span class="l">card pages read twice a week, 10 in the US and 4 in the UK</span></p>
     <p class="fig"><span class="n">About 2 min</span><span class="l">for a full scan on my machine</span></p>
     <p class="fig"><span class="n">4 of 6</span><span class="l">cards in both the July data and the first scan showed a different offer or figure</span></p>
+    <p class="fig"><span class="n">1</span><span class="l">real change caught so far, HSBC Premier World Elite on 4 December 2026, checked against the live page</span></p>
     <p class="fig"><span class="n">$0</span><span class="l">a month to run. GitHub's free tier covers a public repository, and the AI step is switched off</span></p>
   </div>
-  <p>There are no usage numbers yet. The live dashboard shows no changes until a scan finds one.</p>
+  <p>There are no usage numbers yet. On 4 December the live scan caught its first real change. HSBC cut the Premier World Elite welcome bonus from 70,000 to 40,000 points. When I first captured the page on 17 November it said the 70,000 offer ended on 1 December 2026. The new figure matches the live page, every other field on the card was unchanged, and the scanner kept a screenshot of each state.</p>
+  <figure class="slot" data-r="wide"><span class="name">17 November 2026. The HSBC page offers 70,000 points</span><img src="../images/card-offer-intelligence/hsbc-before.jpg" alt="The HSBC Premier World Elite page on 17 November 2026, offering 70,000 reward points" width="1440" height="960" style="display:block;width:100%;height:auto;border:1px solid var(--line)"></figure>
+  <figure class="slot" data-r="wide"><span class="name">4 December 2026. The same page offers 40,000 points</span><img src="../images/card-offer-intelligence/hsbc-after.jpg" alt="The same HSBC page on 4 December 2026, offering 40,000 reward points" width="1440" height="960" style="display:block;width:100%;height:auto;border:1px solid var(--line)"></figure>
   <p>The Expedia version went to directors and senior directors, and to the strategic marketing lead for the project.</p>
   <figure class="slot" data-r="wide"><span class="name">Every card, with its current offer</span><img src="../images/card-offer-intelligence/cards.jpg" alt="A gallery of every tracked card with its current offer and a screenshot of its page" width="1440" height="1000" style="display:block;width:100%;height:auto;border:1px solid var(--line)"></figure>
 </section>

@@ -578,3 +578,31 @@ body:not([data-review]) .slots:not(:has(.slot img)) { display: none; }
 .pair .slot img { aspect-ratio: 4 / 3; object-fit: cover; object-position: center; }
 .pair .slot { display: flex; flex-direction: column; }
 .pair .slot .name { flex: 1; }
+
+/* ---------- Case study template: role and team panel, result lines, more-detail toggles (11 Dec 2026) ---------- */
+#team{background:var(--green-soft);padding:clamp(18px,3vw,28px);margin:28px 0;border-top:0}
+#team h2{font-size:1.25rem;margin:0}
+#team .roster{margin-top:12px;border-top:1px solid rgba(15,92,69,.4)}
+#team .roster>div{border-bottom-color:rgba(15,92,69,.25)}
+#team .roster>div:last-child{border-bottom:0;padding-bottom:0}
+#team .roster dt{color:var(--green)}
+#team .owns li.not{color:var(--ink)}
+.roster{margin:18px 0 0;border-top:2px solid var(--ink)}
+.roster>div{display:grid;gap:4px 20px;padding:11px 0;border-bottom:1px solid var(--line)}
+@media (min-width:760px){.roster>div{grid-template-columns:130px 1fr}}
+.roster{font-size:.95rem}
+.roster dt{font-weight:700}
+.roster dd{margin:0;max-width:68ch}
+.owns{list-style:none;margin:0;padding:0}
+.owns li{padding:3px 0}
+.owns li.not{color:var(--ink-2);font-size:.95rem;margin-top:4px}
+.decision .result{display:block;margin:0 0 14px}
+.decision .result strong{font-size:1.15rem;margin-right:.35em}
+.decision .tag{margin:-4px 0 10px;font-size:.92rem;color:var(--ink-2)}
+details.more{margin:4px 0 14px}
+details.more>summary{cursor:pointer;font-weight:700;padding:8px 0;color:var(--green)}
+details.more[open]>summary{margin-bottom:10px}
+.also{list-style:none;margin:0;padding:0}
+.also li{padding:14px 0;border-top:1px solid var(--line);max-width:68ch}
+.also li:last-child{border-bottom:1px solid var(--line)}
+
