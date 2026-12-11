@@ -133,6 +133,8 @@
     });
   }
   makeEditable();
+  /* open every More detail block so it can be edited; export closes them again */
+  $all('details', main).forEach(function (d) { d.open = true; });
 
   document.addEventListener('keydown', function (e) {
     var t = e.target;
@@ -495,7 +497,7 @@
     });
     $all('*', c).forEach(function (n) {
       Array.prototype.slice.call(n.attributes).forEach(function (a) {
-        if (a.name === 'contenteditable' || a.name === 'spellcheck' || a.name.indexOf('data-ed') === 0) n.removeAttribute(a.name);
+        if (a.name === 'contenteditable' || a.name === 'spellcheck' || a.name.indexOf('data-ed') === 0 || (a.name === 'open' && n.tagName === 'DETAILS')) n.removeAttribute(a.name);
       });
       if (n.hasAttribute('class')) {
         var k = Array.prototype.filter.call(n.classList, function (x) { return x.indexOf('ed-') !== 0; });
