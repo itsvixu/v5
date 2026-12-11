@@ -22,7 +22,7 @@
   var toc = document.querySelector('.toc');
   var slug = body.getAttribute('data-case') || 'page';
 
-  var TEXT = 'h1,h2,h3,p,li,dt,dd,figcaption,.name,.what,td,th,.n,.l,blockquote';
+  var TEXT = 'h1,h2,h3,p,li,dt,dd,figcaption,.name,.what,td,th,.n,.l,.sub,.lead,blockquote footer';
   var MOVABLE = [
     '.case-main > section', '.case-main section > p', '.case-main section > ul', '.case-main section > ol',
     '.case-main section > figure', '.case-main section > article', '.case-main section > .miss',
@@ -127,6 +127,8 @@
   function makeEditable() {
     $all(TEXT, head).concat($all(TEXT, main)).forEach(function (n) {
       if (n.closest('.toc') || n.closest('.hole') && !n.classList.contains('what')) return;
+      /* a block that holds lists, tags or other blocks stays structural: edit the pieces inside it */
+      if (n.querySelector('ul,ol,table,figure,div,details,dl')) return;
       n.setAttribute('contenteditable', 'true');
       n.setAttribute('spellcheck', 'true');
       n.setAttribute('data-ed', '');
@@ -499,6 +501,7 @@
       Array.prototype.slice.call(n.attributes).forEach(function (a) {
         if (a.name === 'contenteditable' || a.name === 'spellcheck' || a.name.indexOf('data-ed') === 0 || (a.name === 'open' && n.tagName === 'DETAILS')) n.removeAttribute(a.name);
       });
+      if (n.tagName === 'A' && n.hasAttribute('aria-current') && n.closest('.toc')) n.removeAttribute('aria-current');
       if (n.hasAttribute('class')) {
         var k = Array.prototype.filter.call(n.classList, function (x) { return x.indexOf('ed-') !== 0; });
         if (k.length) n.className = k.join(' '); else n.removeAttribute('class');
