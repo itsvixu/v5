@@ -202,7 +202,7 @@
   })();
 
   /* ---------- block controls ---------- */
-  var current = null, hideTimer = null, pinned = null;
+  var current = null, hideTimer = null, switchTimer = null, pinned = null;
   function movableFor(node) {
     while (node && node !== document.body) { if (node.matches && node.matches(MOVABLE)) return node; node = node.parentNode; }
     return null;
@@ -229,19 +229,30 @@
       add('Add image slot below', function () { addSlot(target); });
     }
     ctl.style.display = 'flex';
+    /* sit inside the block's top-right corner so the pointer never crosses a gap */
     var r = target.getBoundingClientRect();
-    var top = r.top + window.scrollY - ctl.offsetHeight - 4;
-    if (top < window.scrollY + 4) top = r.top + window.scrollY + 4;
-    ctl.style.top = top + 'px';
-    ctl.style.left = Math.max(8, Math.min(r.right + window.scrollX - ctl.offsetWidth, window.innerWidth - ctl.offsetWidth - 8)) + 'px';
+    ctl.style.top = (r.top + window.scrollY + 6) + 'px';
+    ctl.style.left = Math.max(8, Math.min(r.right + window.scrollX - ctl.offsetWidth - 6, window.innerWidth - ctl.offsetWidth - 8)) + 'px';
   }
   document.addEventListener('mouseover', function (e) {
-    if (ctl.contains(e.target)) { clearTimeout(hideTimer); return; }
-    if (pinned) { if (pinned.contains(e.target)) { clearTimeout(hideTimer); return; } pinned = null; }
+    if (ctl.contains(e.target)) { clearTimeout(hideTimer); clearTimeout(switchTimer); return; }
+    if (pinned) return; /* a clicked image or Parent stays selected until Esc or a click elsewhere */
     var m = movableFor(e.target);
-    if (m && (main.contains(m) || head.contains(m))) { clearTimeout(hideTimer); if (m !== current) showCtl(m); }
-    else { clearTimeout(hideTimer); hideTimer = setTimeout(hideCtl, 400); }
+    clearTimeout(hideTimer); clearTimeout(switchTimer);
+    if (m && (main.contains(m) || head.contains(m))) {
+      if (m === current) return;
+      if (!current) showCtl(m); else switchTimer = setTimeout(function () { showCtl(m); }, 160);
+    } else { hideTimer = setTimeout(hideCtl, 900); }
   });
+
+  /* click an image slot to keep its controls up; Esc or a click elsewhere lets go */
+  document.addEventListener('click', function (e) {
+    if (ctl.contains(e.target) || (picker && e.target === picker)) return;
+    var f = e.target.closest && e.target.closest('figure.slot');
+    if (f && main.contains(f) && !e.target.closest('[data-ed]') && !e.target.closest('.hole')) { pinned = f; showCtl(f); return; }
+    if (pinned) { pinned = null; if (!(e.target.closest && e.target.closest('[data-ed]'))) hideCtl(); }
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hideCtl(); });
 
   function siblingMovable(node, dir) {
     var s = dir < 0 ? node.previousElementSibling : node.nextElementSibling;
@@ -294,11 +305,21 @@
   /* ---------- image slots ---------- */
   var IMG_STYLE = 'display:block;width:100%;height:auto;border:1px solid var(--line)';
   var SHAPES = ['wide', 'phone', 'square', 'thumb'];
+  function setShape(fig, shape) {
+    fig.setAttribute('data-r', shape);
+    if (fig.parentNode && fig.parentNode.classList.contains('slots') && shape === 'wide') fig.style.flexBasis = '100%';
+    else { fig.style.removeProperty('flex-basis'); if (!fig.getAttribute('style')) fig.removeAttribute('style'); }
+  }
   function cycleShape(fig) {
     snap();
     var i = SHAPES.indexOf(fig.getAttribute('data-r'));
-    fig.setAttribute('data-r', SHAPES[(i + 1) % SHAPES.length]);
+    setShape(fig, SHAPES[(i + 1) % SHAPES.length]);
     markDirty(); showCtl(fig); say('Shape: ' + fig.getAttribute('data-r'));
+  }
+  function shapeFor(fig, w, h) {
+    var r = w / h, cur = fig.getAttribute('data-r');
+    if (cur === 'thumb' && r >= 1) return 'thumb';
+    return r > 1.25 ? 'wide' : (r > 0.85 ? 'square' : 'phone');
   }
   function editAlt(fig) {
     var img = $('img', fig);
@@ -367,6 +388,9 @@
     while (used.indexOf(file) > -1 && node.getAttribute('data-ed-file') !== file) { file = base + '-' + n + '.jpg'; n++; }
     node.src = img.dataUrl;
     node.setAttribute('width', img.w); node.setAttribute('height', img.h);
+    if (existing) { node.setAttribute('alt', name); node.setAttribute('data-ed-auto', '1'); }
+    var shape = shapeFor(fig, img.w, img.h);
+    if (shape !== fig.getAttribute('data-r')) setShape(fig, shape);
     node.setAttribute('data-ed-file', file);
   }
   function emptySlots() { return $all('figure.slot', main).filter(function (f) { return $('.hole', f); }); }
